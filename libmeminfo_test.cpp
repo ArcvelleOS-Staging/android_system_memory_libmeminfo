@@ -1554,7 +1554,19 @@ TEST(AndroidProcessHeaps, TestExtractAndroidBitmapStats) {
             "Pss:                 400 kB\n"
             "12cc8000-12d2c000 rw-s 00000000 00:01 124                /dev/ashmem/bitmap/allocate_2_100x100_size-40000_id-456 (deleted)\n"
             "Size:                400 kB\n"
-            "Pss:                 400 kB\n";
+            "Pss:                 400 kB\n"
+            "12d2c000-12d3c000 rw-s 00000000 00:01 125                /dev/ashmem/bitmap (deleted)\n"
+            "Size:                 64 kB\n"
+            "Pss:                  64 kB\n"
+            "12d3c000-12d4c000 rw-s 00000000 00:01 126                /memfd:bitmap (deleted)\n"
+            "Size:                 64 kB\n"
+            "Pss:                  64 kB\n"
+            "12d4c000-12d5c000 rw-s 00000000 00:01 127                /dev/ashmem/bitmapCache (deleted)\n"
+            "Size:                 64 kB\n"
+            "Pss:                  64 kB\n"
+            "12d5c000-12d6c000 rw-s 00000000 00:01 128                /memfd:bitmap-backup (deleted)\n"
+            "Size:                 64 kB\n"
+            "Pss:                  64 kB\n";
 
     TemporaryFile tf;
     ASSERT_TRUE(tf.fd != -1);
@@ -1566,10 +1578,10 @@ TEST(AndroidProcessHeaps, TestExtractAndroidBitmapStats) {
     AndroidBitmapStats bitmap_stats;
 
     ASSERT_TRUE(ExtractAndroidHeapStatsFromFile(tf.path, stats, &foundSwapPss, &bitmap_stats));
-    EXPECT_EQ(bitmap_stats.total_count, 3);
-    EXPECT_EQ(bitmap_stats.total_size_kb, 1200);
-    EXPECT_EQ(bitmap_stats.unique_count, 2);
-    EXPECT_EQ(bitmap_stats.unique_size_kb, 800);
+    EXPECT_EQ(bitmap_stats.total_count, 5);
+    EXPECT_EQ(bitmap_stats.total_size_kb, 1328);
+    EXPECT_EQ(bitmap_stats.unique_count, 4);
+    EXPECT_EQ(bitmap_stats.unique_size_kb, 928);
 }
 
 int main(int argc, char** argv) {
